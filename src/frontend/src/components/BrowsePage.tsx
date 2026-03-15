@@ -2,6 +2,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { PackageOpen } from "lucide-react";
 import { useListPublicBundles, useSearchBundles } from "../hooks/useQueries";
 import { BundleCard } from "./BundleCard";
+import { OffersSection } from "./OffersSection";
 import { ReviewsSection } from "./ReviewsSection";
 
 interface BrowsePageProps {
@@ -23,6 +24,9 @@ export function BrowsePage({ searchQuery, onSelectBundle }: BrowsePageProps) {
 
   return (
     <main>
+      {/* Offers section — always visible on browse page */}
+      {!isSearching && <OffersSection />}
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="mb-10">
           <h1 className="font-display font-bold text-4xl sm:text-5xl text-foreground mb-3">
