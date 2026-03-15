@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Dark Cinematic Theme */
+    --background: 0.09 0.006 250;
+    --foreground: 0.96 0.005 80;
+    --card: 0.13 0.007 250;
+    --card-foreground: 0.96 0.005 80;
+    --popover: 0.13 0.007 250;
+    --popover-foreground: 0.96 0.005 80;
+
+    /* Amber Gold Primary */
+    --primary: 0.78 0.19 62;
+    --primary-foreground: 0.09 0.006 250;
+
+    --secondary: 0.18 0.007 250;
+    --secondary-foreground: 0.96 0.005 80;
+
+    --muted: 0.18 0.007 250;
+    --muted-foreground: 0.58 0.012 250;
+
+    --accent: 0.22 0.010 250;
+    --accent-foreground: 0.96 0.005 80;
+
+    --destructive: 0.58 0.22 25;
+    --destructive-foreground: 0.96 0.005 80;
+
+    --border: 0.22 0.008 250;
+    --input: 0.22 0.008 250;
+    --ring: 0.78 0.19 62;
+
+    --chart-1: 0.78 0.19 62;
+    --chart-2: 0.65 0.16 200;
+    --chart-3: 0.72 0.17 150;
+    --chart-4: 0.70 0.20 30;
+    --chart-5: 0.60 0.18 280;
+
+    --sidebar: 0.11 0.007 250;
+    --sidebar-foreground: 0.96 0.005 80;
+    --sidebar-primary: 0.78 0.19 62;
+    --sidebar-primary-foreground: 0.09 0.006 250;
+    --sidebar-accent: 0.18 0.007 250;
+    --sidebar-accent-foreground: 0.96 0.005 80;
+    --sidebar-border: 0.22 0.008 250;
+    --sidebar-ring: 0.78 0.19 62;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Bricolage Grotesque', sans-serif;
+  }
+
+  .text-gradient-amber {
+    background: linear-gradient(
+      135deg,
+      oklch(0.85 0.20 68),
+      oklch(0.70 0.22 48)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .card-glow {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+  }
+
+  .card-glow:hover {
+    box-shadow: 0 0 0 1px oklch(0.78 0.19 62 / 0.4),
+                0 8px 32px oklch(0.78 0.19 62 / 0.12);
+    transform: translateY(-2px);
+  }
+
+  .noise-bg {
+    background-image:
+      url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .amber-slash::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3px;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      oklch(0.85 0.20 68),
+      oklch(0.65 0.22 48)
+    );
+    border-radius: 0 0 0 var(--radius);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(0.30 0.008 250) transparent;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: oklch(0.30 0.008 250);
+    border-radius: 2px;
+  }
+}
